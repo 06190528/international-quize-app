@@ -1,0 +1,31 @@
+name: international_quize_app
+description: "A new Flutter project."
+
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.2.3 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  google_mobile_ads: ^3.0.0
+  webview_flutter_wkwebview: ^3.10.2
+  flutter_riverpod: ^2.4.10
+  ruby_text: ^3.0.3
+  shared_preferences: ^2.2.2
+  json_annotation: ^4.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/data/
