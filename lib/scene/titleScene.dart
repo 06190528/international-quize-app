@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:international_quize_app/common/const.dart';
-import 'package:international_quize_app/common/makeQuizData.dart';
 import 'package:international_quize_app/common/provider.dart';
+import 'package:international_quize_app/logic/customClassLogic.dart';
 import 'package:international_quize_app/scene/selectScene.dart';
 import 'package:international_quize_app/widget/bannerButton.dart';
+import 'package:flutter/services.dart';
 
-// タイトルシーンを表示するウィジェット
-class TitleScreen extends ConsumerWidget {
+bool _initialized = false;
+
+class TitleScene extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!_initialized) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // buildメソッドの完了後に実行される
+      });
+      _initialized = true; // 初期化が完了したことをマーク
+    }
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -38,60 +46,30 @@ class TitleScreen extends ConsumerWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      BannerButton(
-                          text: learningMode,
-                          onPressed: () {
-                            ref.read(quizModeProvider.state).state =
-                                getQuizModeInt(learningMode);
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (context) => SelectScene()),
-                            );
-                          },
-                          width: width / 2),
-                      SizedBox(height: height / 20),
-                      BannerButton(
-                          text: testMode,
-                          onPressed: () {
-                            ref.read(quizModeProvider.state).state =
-                                getQuizModeInt(testMode);
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (context) => SelectScene()),
-                            );
-                          },
-                          width: width / 2),
-                      SizedBox(height: height / 20),
-                      BannerButton(
-                          text: reviewMode,
-                          onPressed: () {
-                            ref.read(quizModeProvider.state).state =
-                                getQuizModeInt(reviewMode);
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (context) => SelectScene()),
-                            );
-                          },
-                          width: width / 2),
-                      SizedBox(height: height / 20),
-                      BannerButton(
-                          text: memoryFixationMode,
-                          onPressed: () {
-                            ref.read(quizModeProvider.state).state =
-                                getQuizModeInt(memoryFixationMode);
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (context) => SelectScene()),
-                            );
-                          },
-                          width: width / 2),
-                    ],
-                  ),
-                ),
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List<Widget>.generate(
+                        4,
+                        (i) => Column(
+                          children: [
+                            BannerButton(
+                              text: getQuizModeText(i),
+                              onPressed: () {
+                                ref.read(quizModeProvider.state).state =
+                                    getQuizModeInt(getQuizModeText(i));
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                      builder: (context) => SelectScene()),
+                                );
+                              },
+                              width: width / 2,
+                            ),
+                            if (i != 3) SizedBox(height: height / 20),
+                          ],
+                        ),
+                      ),
+                    )),
               ),
             ),
           ],

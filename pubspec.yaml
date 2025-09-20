@@ -18,14 +18,19 @@ dependencies:
   ruby_text: ^3.0.3
   shared_preferences: ^2.2.2
   json_annotation: ^4.8.1
+  audioplayers: ^5.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^2.0.0
+  build_runner: ^2.1.4
+  json_serializable: ^6.7.1
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/countries/
     - assets/data/
+    - assets/sounds/
